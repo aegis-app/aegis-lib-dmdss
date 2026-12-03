@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  🧪 フィクスチャ: 津波警報・注意報・予報 VTSE41 (DMDSS 経由想定)
+  気象庁防災情報XMLの公式フォーマット仕様に基づいて作成した合成電文。
+  発表時刻と区域は P2P の p2p-552.json と同一にそろえ、経路間の同一視
+  (発表時刻+区域名) をテストするために使う。
+  📌 構造 (区域は Forecast/Item の子として並び、高さの要素名は
+  TsunamiHeight) は、2026-11-30 に捕捉した実電文
+  (dmdss-vtse41-20261130-real.xml) に合わせてある。当初は Forecast
+  直下に Area が並ぶ誤った構造で作ってあり、実電文の区域を読めない
+  バグの原因になった (判断記録 17)。
+-->
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/elementBasis1/" xmlns:jmx_ib="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+  <Control>
+    <Title>津波警報・注意報・予報</Title>
+    <DateTime>2026-11-19T06:44:00+09:00</DateTime>
+    <Status>通常</Status>
+    <EditorialOffice>気象庁本庁</EditorialOffice>
+    <PublishingOffice>気象庁</PublishingOffice>
+  </Control>
+  <Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+    <Title>津波注意報</Title>
+    <ReportDateTime>2026-11-19T06:44:00+09:00</ReportDateTime>
+    <TargetDateTime>2026-11-19T06:44:00+09:00</TargetDateTime>
+    <EventID>20261119064100</EventID>
+    <Serial>1</Serial>
+    <InfoType>発表</InfoType>
+    <InfoKind>津波警報・注意報・予報</InfoKind>
+    <InfoKindVersion>1.0_1</InfoKindVersion>
+    <Headline>
+      <Text>津波注意報を発表しました。</Text>
+    </Headline>
+  </Head>
+  <Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/seismology1/">
+    <Tsunami>
+      <Forecast>
+        <CodeDefine>
+          <Type xpath="Item/Area/Code">津波予報区</Type>
+          <Type xpath="Item/Category/Kind/Code">警報等情報要素／津波警報・注意報・予報</Type>
+        </CodeDefine>
+        <Item>
+          <Area>
+            <Name>宮崎県沿岸</Name>
+            <Code>71</Code>
+          </Area>
+          <Category>
+            <Kind>
+              <Name>津波注意報</Name>
+              <Code>52</Code>
+            </Kind>
+            <LastKind>
+              <Name>津波なし</Name>
+              <Code>00</Code>
+            </LastKind>
+          </Category>
+          <FirstHeight>
+            <ArrivalTime>2026-11-19T07:10:00+09:00</ArrivalTime>
+          </FirstHeight>
+          <MaxHeight>
+            <jmx_eb:TsunamiHeight type="予想される津波の高さ" unit="m" description="1m">1</jmx_eb:TsunamiHeight>
+          </MaxHeight>
+        </Item>
+        <Item>
+          <Area>
+            <Name>鹿児島県東部</Name>
+            <Code>72</Code>
+          </Area>
+          <Category>
+            <Kind>
+              <Name>津波注意報</Name>
+              <Code>52</Code>
+            </Kind>
+            <LastKind>
+              <Name>津波なし</Name>
+              <Code>00</Code>
+            </LastKind>
+          </Category>
+          <FirstHeight>
+            <ArrivalTime>2026-11-19T07:20:00+09:00</ArrivalTime>
+            <Condition>第1波の到達を確認</Condition>
+          </FirstHeight>
+          <MaxHeight>
+            <jmx_eb:TsunamiHeight type="予想される津波の高さ" unit="m" description="1m">1</jmx_eb:TsunamiHeight>
+          </MaxHeight>
+        </Item>
+      </Forecast>
+    </Tsunami>
+  </Body>
+</Report>

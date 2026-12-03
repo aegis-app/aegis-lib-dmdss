@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  🧪 フィクスチャ: 長周期地震動に関する観測情報 VXSE62 (DMDSS 経由想定)
+  ⚠️ 合成電文 (実電文ではない): 震源・震度に関する情報 VXSE53 の
+  フィクスチャ (dmdss-vxse53-quake.xml、同一イベント 20261119064100)
+  の構成を土台に、気象庁技術情報第573号に示される VXSE62 の構造
+  (Intensity/Observation の MaxLgInt / LgCategory、Pref・Area ごとの
+  MaxLgInt、観測点ごとの LgInt と任意の LgIntPerPeriod) へ置き換えて
+  作成した。芦北町役場は VXSE53 側に無い観測点であり、長周期の
+  観測点が震度観測点 (points) へ混ざらないことの検証に使う。
+-->
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/elementBasis1/" xmlns:jmx_ib="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+  <Control>
+    <Title>長周期地震動に関する観測情報</Title>
+    <DateTime>2026-11-19T06:47:00+09:00</DateTime>
+    <Status>通常</Status>
+    <EditorialOffice>気象庁本庁</EditorialOffice>
+    <PublishingOffice>気象庁</PublishingOffice>
+  </Control>
+  <Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+    <Title>長周期地震動に関する観測情報</Title>
+    <ReportDateTime>2026-11-19T06:47:00+09:00</ReportDateTime>
+    <TargetDateTime>2026-11-19T06:47:00+09:00</TargetDateTime>
+    <EventID>20261119064100</EventID>
+    <Serial>1</Serial>
+    <InfoType>発表</InfoType>
+    <InfoKind>地震情報</InfoKind>
+    <InfoKindVersion>1.0_1</InfoKindVersion>
+    <Headline>
+      <Text>１９日０６時４１分ころ、地震がありました。</Text>
+    </Headline>
+  </Head>
+  <Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/seismology1/">
+    <Earthquake>
+      <OriginTime>2026-11-19T06:41:00+09:00</OriginTime>
+      <ArrivalTime>2026-11-19T06:41:00+09:00</ArrivalTime>
+      <Hypocenter>
+        <Area>
+          <Name>熊本県天草・芦北地方</Name>
+          <Code type="震央地名">431</Code>
+          <jmx_eb:Coordinate description="熊本県天草・芦北地方">+32.3+130.4-10000/</jmx_eb:Coordinate>
+          <ReduceName>天草・芦北</ReduceName>
+        </Area>
+      </Hypocenter>
+      <jmx_eb:Magnitude type="Mj" description="M2.8">2.8</jmx_eb:Magnitude>
+    </Earthquake>
+    <Intensity>
+      <Observation>
+        <MaxInt>2</MaxInt>
+        <MaxLgInt>3</MaxLgInt>
+        <LgCategory>2</LgCategory>
+        <Pref>
+          <Name>熊本県</Name>
+          <Code>43</Code>
+          <MaxInt>2</MaxInt>
+          <MaxLgInt>3</MaxLgInt>
+          <Area>
+            <Name>熊本県天草・芦北</Name>
+            <Code>4310200</Code>
+            <MaxInt>2</MaxInt>
+            <MaxLgInt>3</MaxLgInt>
+            <City>
+              <Name>球磨村</Name>
+              <Code>4350100</Code>
+              <MaxInt>2</MaxInt>
+              <MaxLgInt>3</MaxLgInt>
+              <IntensityStation>
+                <Name>球磨村渡</Name>
+                <Code>4350101</Code>
+                <Int>2</Int>
+                <LgInt>3</LgInt>
+                <LgIntPerPeriod>
+                  <LgIntPeriod period="3">2</LgIntPeriod>
+                  <LgIntPeriod period="5">3</LgIntPeriod>
+                  <LgIntPeriod period="7">3</LgIntPeriod>
+                </LgIntPerPeriod>
+              </IntensityStation>
+            </City>
+            <City>
+              <Name>水俣市</Name>
+              <Code>4320500</Code>
+              <MaxInt>1</MaxInt>
+              <MaxLgInt>2</MaxLgInt>
+              <IntensityStation>
+                <Name>水俣市牧ノ内</Name>
+                <Code>4320502</Code>
+                <Int>1</Int>
+                <LgInt>2</LgInt>
+              </IntensityStation>
+              <IntensityStation>
+                <Name>水俣市陣内</Name>
+                <Code>4320501</Code>
+                <Int>1</Int>
+                <LgInt>1</LgInt>
+              </IntensityStation>
+            </City>
+            <City>
+              <Name>芦北町</Name>
+              <Code>4348200</Code>
+              <MaxInt>1</MaxInt>
+              <MaxLgInt>2</MaxLgInt>
+              <IntensityStation>
+                <Name>芦北町役場</Name>
+                <Code>4348201</Code>
+                <Int>1</Int>
+                <LgInt>2</LgInt>
+              </IntensityStation>
+            </City>
+          </Area>
+        </Pref>
+      </Observation>
+    </Intensity>
+    <Comments>
+      <ForecastComment>
+        <Text>この地震による津波の心配はありません。</Text>
+        <Code>0215</Code>
+      </ForecastComment>
+    </Comments>
+  </Body>
+</Report>

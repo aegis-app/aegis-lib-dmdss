@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  🧪 フィクスチャ: 津波観測情報 (沖合) VTSE52 (DMDSS 経由想定)
+  ⚠️ 合成電文 (実電文ではない): VTSE51 フィクスチャと同じ同一
+  イベント (20261119064100) の沖合観測として、同じ構造で作成した。
+  沖合の観測点は GPS 波浪計であり、offshore=true で保持される。
+-->
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/elementBasis1/" xmlns:jmx_ib="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+  <Control>
+    <Title>津波警報・注意報・予報</Title>
+    <DateTime>2026-11-19T07:35:00+09:00</DateTime>
+    <Status>通常</Status>
+    <EditorialOffice>気象庁本庁</EditorialOffice>
+    <PublishingOffice>気象庁</PublishingOffice>
+  </Control>
+  <Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+    <Title>津波情報</Title>
+    <ReportDateTime>2026-11-19T07:35:00+09:00</ReportDateTime>
+    <TargetDateTime>2026-11-19T07:35:00+09:00</TargetDateTime>
+    <EventID>20261119064100</EventID>
+    <Serial>3</Serial>
+    <InfoType>発表</InfoType>
+    <InfoKind>津波警報・注意報・予報</InfoKind>
+    <InfoKindVersion>1.0_1</InfoKindVersion>
+    <Headline>
+      <Text>沖合で津波を観測しました。</Text>
+    </Headline>
+  </Head>
+  <Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/seismology1/">
+    <Tsunami>
+      <Observation>
+        <Item>
+          <Area>
+            <Name>宮崎県沿岸</Name>
+            <Code>71</Code>
+          
+<Station>
+            <Name>日向灘沖GPS波浪計</Name>
+            <Code>71901</Code>
+            <FirstHeight>
+              <ArrivalTime>2026-11-19T07:05:00+09:00</ArrivalTime>
+              <Condition>第１波観測</Condition>
+            </FirstHeight>
+            <MaxHeight>
+              <jmx_eb:TsunamiHeight type="これまでに観測された最大の高さ" unit="m" description="0.4m">0.4</jmx_eb:TsunamiHeight>
+            </MaxHeight>
+          </Station>
+          </Area>
+        </Item>
+      </Observation>
+    </Tsunami>
+  </Body>
+</Report>

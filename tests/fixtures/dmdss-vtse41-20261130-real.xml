@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  📌 フィクスチャ: 津波警報・注意報・予報 VTSE41 (実電文)
+  2026-11-30 13:00 発表の津波予報（若干の海面変動）。アリューシャン
+  列島 M7.5 (EventID 20261130121430) に対する発表で、DMDSS 経由で
+  本番ハブが受信した最初の VTSE41 実電文と同一内容。
+  ハブは原電文を保存せず、API キーにも telegram.list スコープが無い
+  ため、気象庁防災情報XMLフィード (eqvol_l) の公開アーカイブ
+  (20261130040031_0_VTSE41_010000.xml) から取得した。公開データの
+  ため構造は一切改変していない (本コメントの付加のみ)。
+  構造の要点: 区域は Forecast/Item の子として並び、高さの要素名は
+  TsunamiHeight。判断記録 17 参照。
+-->
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/">
+<Control>
+	<Title>津波警報・注意報・予報a</Title>
+	<DateTime>2026-11-30T04:00:30Z</DateTime>
+	<Status>通常</Status>
+	<EditorialOffice>気象庁本庁</EditorialOffice>
+	<PublishingOffice>気象庁</PublishingOffice>
+</Control>
+<Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+	<Title>津波予報</Title>
+	<ReportDateTime>2026-11-30T13:00:00+09:00</ReportDateTime>
+	<TargetDateTime>2026-11-30T13:00:00+09:00</TargetDateTime>
+	<ValidDateTime>2026-12-01T15:00:00+09:00</ValidDateTime>
+	<EventID>20261130121430</EventID>
+	<InfoType>発表</InfoType>
+	<Serial></Serial>
+	<InfoKind>津波警報・注意報・予報</InfoKind>
+	<InfoKindVersion>1.0_1</InfoKindVersion>
+	<Headline>
+		<Text>津波予報（若干の海面変動）を発表しました。</Text>
+	</Headline>
+</Head>
+<Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/seismology1/" xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/elementBasis1/">
+	<Tsunami>
+	<Forecast>
+		<CodeDefine>
+			<Type xpath="Item/Area/Code">津波予報区</Type>
+			<Type xpath="Item/Category/Kind/Code">警報等情報要素／津波警報・注意報・予報</Type>
+			<Type xpath="Item/Category/LastKind/Code">警報等情報要素／津波警報・注意報・予報</Type>
+		</CodeDefine>
+		<Item>
+			<Area><Name>北海道太平洋沿岸東部</Name><Code>100</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>北海道太平洋沿岸中部</Name><Code>101</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>北海道太平洋沿岸西部</Name><Code>102</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>青森県太平洋沿岸</Name><Code>201</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>岩手県</Name><Code>210</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>宮城県</Name><Code>220</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>福島県</Name><Code>250</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>茨城県</Name><Code>300</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>千葉県九十九里・外房</Name><Code>310</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>千葉県内房</Name><Code>311</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>伊豆諸島</Name><Code>320</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>小笠原諸島</Name><Code>321</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>相模湾・三浦半島</Name><Code>330</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>静岡県</Name><Code>380</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>愛知県外海</Name><Code>390</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>伊勢・三河湾</Name><Code>391</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>三重県南部</Name><Code>400</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>淡路島南部</Name><Code>522</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>和歌山県</Name><Code>530</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>徳島県</Name><Code>580</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>愛媛県宇和海沿岸</Name><Code>600</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>高知県</Name><Code>610</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>大分県瀬戸内海沿岸</Name><Code>750</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>大分県豊後水道沿岸</Name><Code>751</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>宮崎県</Name><Code>760</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>鹿児島県東部</Name><Code>770</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>種子島・屋久島地方</Name><Code>771</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>奄美群島・トカラ列島</Name><Code>772</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>鹿児島県西部</Name><Code>773</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>沖縄本島地方</Name><Code>800</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+		<Item>
+			<Area><Name>宮古島・八重山地方</Name><Code>802</Code></Area>
+			<Category>
+				<Kind><Name>津波予報（若干の海面変動）</Name><Code>71</Code></Kind>
+				<LastKind><Name>津波なし</Name><Code>00</Code></LastKind>
+			</Category>
+			<MaxHeight>
+				<jmx_eb:TsunamiHeight type="津波の高さ" unit="m" description="０．２ｍ未満">0.2</jmx_eb:TsunamiHeight>
+			</MaxHeight>
+		</Item>
+	</Forecast>
+	</Tsunami>
+	<Earthquake>
+		<OriginTime>2026-11-30T12:08:00+09:00</OriginTime>
+		<ArrivalTime>2026-11-30T12:08:00+09:00</ArrivalTime>
+		<Hypocenter>
+			<Area>
+				<Name>アリューシャン列島</Name>
+				<Code type="震央地名">940</Code>
+				<jmx_eb:Coordinate description="北緯５１．６度　東経１７７．０度　深さ不明">+51.6+177.0/</jmx_eb:Coordinate>
+				<DetailedName>アリューシャン列島ラット諸島</DetailedName>
+				<DetailedCode type="詳細震央地名">1006</DetailedCode>
+			</Area>
+			<Source>ＰＴＷＣ</Source>
+		</Hypocenter>
+		<jmx_eb:Magnitude type="M" description="Ｍ７．５">7.5</jmx_eb:Magnitude>
+	</Earthquake>
+	<Text>　若干の海面変動が予想される時刻は、早い沿岸で３０日１５時００分頃です。
+　これらの沿岸では今後１日程度は若干の海面変動が継続する可能性が高いと考えられます。</Text>
+	<Comments>
+		<WarningComment codeType="固定付加文">
+			<Text>＜津波予報（若干の海面変動）＞
+若干の海面変動が予想されますが、被害の心配はありません。</Text>
+			<Code>0124</Code>
+		</WarningComment>
+		<FreeFormComment>［予想される津波の高さの解説］
+予想される津波が高いほど、より甚大な被害が生じます。
+１０ｍ超　　巨大な津波が襲い壊滅的な被害が生じる。木造家屋が全壊・流失し、人は津波による流れに巻き込まれる。
+１０ｍ　　　巨大な津波が襲い甚大な被害が生じる。木造家屋が全壊・流失し、人は津波による流れに巻き込まれる。
+　５ｍ　　　津波が襲い甚大な被害が生じる。木造家屋が全壊・流失し、人は津波による流れに巻き込まれる。
+　３ｍ　　　標高の低いところでは津波が襲い被害が生じる。木造家屋で浸水被害が発生し、人は津波による流れに巻き込まれる。
+　１ｍ　　　海の中では人は速い流れに巻き込まれる。養殖いかだが流失し小型船舶が転覆する。</FreeFormComment>
+	</Comments>
+</Body>
+</Report>

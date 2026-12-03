@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  🧪 フィクスチャ: 津波観測情報 (沿岸) VTSE51 (DMDSS 経由想定)
+  ⚠️ 合成電文 (実電文ではない): 津波警報・注意報・予報 VTSE41 の
+  フィクスチャ (dmdss-vtse41-tsunami.xml、同一イベント
+  20261119064100) の構成を土台に、気象庁の津波観測情報の構造
+  (Tsunami/Observation/Item の Area / Station、MaxHeight /
+  FirstHeight の TsunamiHeight) で作成した。Forecast 側には
+  到達予想・満潮 (HighTideDateTime) を含む形を置き、観測値で
+  ないものが observations へ入らないことも検証する。
+-->
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/elementBasis1/" xmlns:jmx_ib="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+  <Control>
+    <Title>津波警報・注意報・予報</Title>
+    <DateTime>2026-11-19T07:30:00+09:00</DateTime>
+    <Status>通常</Status>
+    <EditorialOffice>気象庁本庁</EditorialOffice>
+    <PublishingOffice>気象庁</PublishingOffice>
+  </Control>
+  <Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+    <Title>津波情報</Title>
+    <ReportDateTime>2026-11-19T07:30:00+09:00</ReportDateTime>
+    <TargetDateTime>2026-11-19T07:30:00+09:00</TargetDateTime>
+    <EventID>20261119064100</EventID>
+    <Serial>2</Serial>
+    <InfoType>発表</InfoType>
+    <InfoKind>津波警報・注意報・予報</InfoKind>
+    <InfoKindVersion>1.0_1</InfoKindVersion>
+    <Headline>
+      <Text>津波注意報を発表中です。津波の観測情報を発表しました。</Text>
+    </Headline>
+  </Head>
+  <Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/seismology1/">
+    <Tsunami>
+      <Forecast>
+        <Item>
+          <Area>
+            <Name>宮崎県沿岸</Name>
+            <Code>71</Code>
+          
+
+          </Area>
+        </Item>
+      </Forecast>
+      <Observation>
+        <Item>
+          <Area>
+            <Name>宮崎県沿岸</Name>
+            <Code>71</Code>
+          
+<Station>
+            <Name>宮崎港</Name>
+            <Code>71101</Code>
+            <FirstHeight>
+              <ArrivalTime>2026-11-19T07:12:00+09:00</ArrivalTime>
+              <Condition>第１波観測</Condition>
+            </FirstHeight>
+            <MaxHeight>
+              <jmx_eb:TsunamiHeight type="これまでに観測された最大の高さ" unit="m" description="0.5m">0.5</jmx_eb:TsunamiHeight>
+            </MaxHeight>
+          </Station>
+<Station>
+            <Name>油津港</Name>
+            <Code>71102</Code>
+            <FirstHeight>
+              <ArrivalTime>2026-11-19T07:18:00+09:00</ArrivalTime>
+              <jmx_eb:TsunamiHeight type="第１波" unit="m" description="微弱">微弱</jmx_eb:TsunamiHeight>
+            </FirstHeight>
+          </Station>
+          </Area>
+        </Item>
+        <Item>
+          <Area>
+            <Name>鹿児島県東部</Name>
+            <Code>72</Code>
+          
+<Station>
+            <Name>志布志港</Name>
+            <Code>72101</Code>
+            <FirstHeight>
+              <ArrivalTime>2026-11-19T07:25:00+09:00</ArrivalTime>
+              <Condition>第１波観測</Condition>
+            </FirstHeight>
+            <MaxHeight>
+              <jmx_eb:TsunamiHeight type="これまでに観測された最大の高さ" unit="m" description="0.3m">0.3</jmx_eb:TsunamiHeight>
+            </MaxHeight>
+          </Station>
+          </Area>
+        </Item>
+      </Observation>
+    </Tsunami>
+  </Body>
+</Report>

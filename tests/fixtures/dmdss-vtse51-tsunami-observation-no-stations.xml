@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  フィクスチャ: 津波観測情報 (沿岸) VTSE51 (DMDSS 経由想定)、観測点0件版
+  合成電文 (実電文ではない): dmdss-vtse51-tsunami-observation.xml と同一
+  イベント (20261119064100) の構成から Station 要素だけを取り除いたもの。
+  実電文の構造が想定とずれて観測点が1件も読めない場合に、変換器が
+  空の observations を持つ下書きを返さず変換失敗 (null) になることを
+  固定するためのフィクスチャ。
+-->
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/elementBasis1/" xmlns:jmx_ib="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+  <Control>
+    <Title>津波警報・注意報・予報</Title>
+    <DateTime>2026-11-19T07:30:00+09:00</DateTime>
+    <Status>通常</Status>
+    <EditorialOffice>気象庁本庁</EditorialOffice>
+    <PublishingOffice>気象庁</PublishingOffice>
+  </Control>
+  <Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+    <Title>津波情報</Title>
+    <ReportDateTime>2026-11-19T07:30:00+09:00</ReportDateTime>
+    <TargetDateTime>2026-11-19T07:30:00+09:00</TargetDateTime>
+    <EventID>20261119064100</EventID>
+    <Serial>2</Serial>
+    <InfoType>発表</InfoType>
+    <InfoKind>津波警報・注意報・予報</InfoKind>
+    <InfoKindVersion>1.0_1</InfoKindVersion>
+    <Headline>
+      <Text>津波注意報を発表中です。津波の観測情報を発表しました。</Text>
+    </Headline>
+  </Head>
+  <Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/seismology1/">
+    <Tsunami>
+      <Forecast>
+        <Item>
+          <Area>
+            <Name>宮崎県沿岸</Name>
+            <Code>71</Code>
+          </Area>
+        </Item>
+      </Forecast>
+      <Observation>
+        <Item>
+          <Area>
+            <Name>宮崎県沿岸</Name>
+            <Code>71</Code>
+          </Area>
+        </Item>
+        <Item>
+          <Area>
+            <Name>鹿児島県東部</Name>
+            <Code>72</Code>
+          </Area>
+        </Item>
+      </Observation>
+    </Tsunami>
+  </Body>
+</Report>

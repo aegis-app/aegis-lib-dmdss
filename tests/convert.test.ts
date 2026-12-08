@@ -312,5 +312,38 @@ describe("tsunami observation conversion (VTSE51 / VTSE52)", () => {
     ]);
   });
 
+  // 観測点が0件の観測電文は下書きを作らない (fail-closed)。空の
+  // observations のまま返すと、ハブの eventId 吸収で既存の予報
+  // イベントの区域・級を空で上書きし得るため、変換失敗 (null) とし、
+  // ws 側の WARN 経路 (判断記録 37) に乗せる。
+  test("VTSE51 with no readable stations returns null", () => {
+    const xml = fixtureText("dmdss-vtse51-tsunami-observation-no-stations.xml");
+    assert.equal(parseDmdssTsunamiObservation(xml, "VTSE51"), null);
+    assert.equal(parseDmdssTsunamiObservation(xml, "VTSE52"), null);
+  });
+
+  // 有効な観測電文の下書き全体が従来どおりであることを固定する
+  // (fail-closed 化で通常経路の出力が変わらないことの担保)。
+  test("VTSE51 valid telegram draft is unchanged in full", () => {
+    const draft = parseDmdssTsunamiObservation(
+      fixtureText("dmdss-vtse51-tsunami-observation.xml"),
+      "VTSE51",
+    );
+    assert.deepEqual(draft, {
+      kind: "tsunami",
+      key: "552:2026/11/19 07:30:00",
+      time: "2026/11/19 07:30:00",
+      grade: "Unknown",
+      cancelled: false,
+      areas: [],
+      eventId: "20261119064100",
+      observations: [
+        { station: "宮崎港", observedAt: "2026/11/19 07:12:00", height: 0.5, heightLabel: "0.5m", offshore: false },
+        { station: "油津港", observedAt: "2026/11/19 07:18:00", height: null, heightLabel: "微弱", offshore: false },
+        { station: "志布志港", observedAt: "2026/11/19 07:25:00", height: 0.3, heightLabel: "0.3m", offshore: false },
+      ],
+    });
+  });
+
 });
 

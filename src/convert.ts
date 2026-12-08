@@ -749,6 +749,12 @@ export function parseDmdssTsunamiObservation(xml: string, telegramType: string):
       }
     }
   }
+  // 観測点が1件も読めない観測電文は変換失敗として扱う (fail-closed)。
+  // 空の observations を持つ下書きを返すと、ハブの eventId 吸収で
+  // 既存の予報イベントに合流した際に区域・級を空で上書きし得る。
+  // null を返せば ws 側が通常電文の変換失敗として WARN を残して
+  // 取り込まない (判断記録 37 の作法)。
+  if (observations.length === 0) return null;
   return {
     kind: "tsunami",
     key: `552:${time}`,
